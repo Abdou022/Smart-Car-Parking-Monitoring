@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Course map – Car Parking Analysis with YOLO</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-page="index.html">
+
+<div class="layout">
+  <nav class="contents" id="contents" aria-label="Contents"></nav>
+  <main class="guide">
+    <button type="button" class="menu-button" id="show-menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      Menu
+    </button>
+
+    <section class="overview" id="overview">
+      <p class="eyebrow">Course map</p>
+      <h1>Car Parking Analysis</h1>
+      <p class="lead">From an overhead parking-lot clip to a live browser dashboard that knows which stalls are taken, for how long.</p>
+      <div class="map">
+        <div class="box phase free">
+          <div class="number">Phase 1</div>
+          <div class="title"><a href="phase-1.html">Python basics</a></div>
+          <ol>
+            <li><a href="p1-1-yolo-basics.html">YOLO basics</a></li>
+            <li><a href="p1-2-car-detection.html">Car detection</a></li>
+            <li><a href="p1-3-car-counting.html">Car counting</a></li>
+            <li><a href="p1-4-capacity-readout.html">Capacity readout</a></li>
+          </ol>
+        </div>
+        <div class="between" aria-hidden="true">→</div>
+        <div class="box phase paid">
+          <div class="number">Phase 2</div>
+          <div class="title"><a href="phase-2.html">Slot logic in Python</a></div>
+          <ol>
+            <li><a href="p2-5-slot-timer.html">Slot timer</a></li>
+          </ol>
+        </div>
+        <div class="between" aria-hidden="true">→</div>
+        <div class="box phase paid">
+          <div class="number">Phase 3</div>
+          <div class="title"><a href="phase-3.html">Browser dashboard</a></div>
+          <ol>
+            <li><a href="p3-1-video-in-browser.html">Video in browser</a></li>
+            <li><a href="p3-4-full-dashboard.html">Full dashboard</a></li>
+          </ol>
+        </div>
+      </div>
+      <div class="map-legend"><span>Each step is the one before it plus one new idea.</span></div>
+      <a class="box next" href="setup.html"><div><small>Before you start</small><b>Setup: install everything with one script</b></div><span class="go" aria-hidden="true">→</span></a>
+      <a class="box next" href="overview.html"><div><small>Course at a glance</small><b>See every step with its result and its problem</b></div><span class="go" aria-hidden="true">→</span></a>
+    </section>
+
+  </main>
+</div>
+
+<dialog class="zoom" id="zoom" aria-label="Picture, enlarged">
+  <button type="button" class="zoom-close" id="zoom-close" aria-label="Close">×</button>
+  <img id="zoom-image" src="" alt="">
+  <p id="zoom-caption"></p>
+</dialog>
+<script src="guide.js"></script>
+
+</body>
+</html>

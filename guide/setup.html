@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Setup – Car Parking Analysis with YOLO</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-page="setup.html">
+
+<div class="layout">
+  <nav class="contents" id="contents" aria-label="Contents"></nav>
+  <main class="guide">
+    <button type="button" class="menu-button" id="show-menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      Menu
+    </button>
+
+    <article>
+      <p class="crumbs"><a href="index.html">Course map</a><span class="sep">›</span>Setup</p>
+      <p class="eyebrow">Before you start</p>
+      <h1>Setup</h1>
+      <p class="lead">One script installs everything the course needs into its own folder. Run it once.</p>
+      <ul class="chips">
+        <li><b>Windows</b> setup.bat</li>
+        <li><b>Linux and macOS</b> setup.sh</li>
+        <li><b>Installs</b> requirements.txt</li>
+        <li><b>Into</b> the venv folder</li>
+      </ul>
+      <div class="tiles">
+        <div class="box tile hot"><b>1</b><span>script to run</span></div>
+        <div class="box tile"><b>5</b><span>packages in requirements.txt</span></div>
+        <div class="box tile"><b>1</b><span>folder the packages go into: venv</span></div>
+        <div class="box tile"><b>2.6 GB</b><span>extra download if you have an NVIDIA GPU</span></div>
+      </div>
+      <h2 class="section">Pick your system</h2>
+      <p class="hint">Both scripts do the same thing. Run the one for your computer from inside the course folder.</p>
+      <div class="cards2">
+        <div class="box switch"><div class="code-big">Windows</div><p class="what">Double-click setup.bat</p><pre><code>setup.bat</code></pre></div>
+        <div class="box switch"><div class="code-big">Linux · macOS</div><p class="what">Run setup.sh</p><pre><code>bash setup.sh</code></pre></div>
+      </div>
+      <h2 class="section">What gets installed</h2>
+      <div class="box table-wrap"><table>
+        <thead><tr><th>Package</th><th>What it is for</th><th>First used in</th></tr></thead>
+        <tbody>
+          <tr><td class="mono">ultralytics</td><td>YOLO models and training</td><td>Phase 1 · Step 1</td></tr>
+          <tr><td class="mono">opencv-python</td><td>Video, drawing, windows</td><td>Phase 1 · Step 1</td></tr>
+          <tr><td class="mono">lap</td><td>Tracking helper used by Ultralytics</td><td>Phase 1</td></tr>
+          <tr><td class="mono">fastapi</td><td>Web server for the dashboard</td><td>Phase 3</td></tr>
+          <tr><td class="mono">uvicorn</td><td>Runs the FastAPI app</td><td>Phase 3</td></tr>
+        </tbody>
+      </table></div>
+      <h2 class="section">Then open the guide</h2>
+      <pre><code>python -m http.server 8090 --directory guide</code></pre>
+      <p class="caption">Or use the <code>course-guide</code> entry in <code>.claude/launch.json</code>. Open <code>http://localhost:8090</code>.</p>
+      <a class="box next" href="phase-1.html"><div><small>Start learning</small><b>Phase 1 · Python basics</b></div><span class="go" aria-hidden="true">→</span></a>
+    </article>
+
+  </main>
+</div>
+
+<dialog class="zoom" id="zoom" aria-label="Picture, enlarged">
+  <button type="button" class="zoom-close" id="zoom-close" aria-label="Close">×</button>
+  <img id="zoom-image" src="" alt="">
+  <p id="zoom-caption"></p>
+</dialog>
+<script src="guide.js"></script>
+
+</body>
+</html>

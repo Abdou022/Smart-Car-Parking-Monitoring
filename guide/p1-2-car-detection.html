@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Car detection – Car Parking Analysis with YOLO</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-page="p1-2-car-detection.html">
+
+<div class="layout">
+  <nav class="contents" id="contents" aria-label="Contents"></nav>
+  <main class="guide">
+    <button type="button" class="menu-button" id="show-menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      Menu
+    </button>
+
+    <article>
+      <p class="crumbs"><a href="index.html">Course map</a><span class="sep">›</span><a href="phase-1.html">Phase 1</a><span class="sep">›</span>Step 2</p>
+      <p class="eyebrow">Phase 1 · Step 2 of 4</p>
+      <h1>Car detection</h1>
+      <p class="lead">Replace the generic model with a custom YOLO11 model fine-tuned on this overhead lot, then draw only car boxes.</p>
+      <ul class="chips">
+        <li><b>Script</b> phase_1/02_car_detection.py</li>
+        <li><b>Helper</b> utils/cars.py</li>
+        <li><b>Model</b> models/overhead_car_yolo11n.pt</li>
+        <li><b>Dataset</b> dataset/ (SampleVid + TrainingVids)</li>
+      </ul>
+      <a href="images/p1s2_detections.jpg"><img class="shot" src="images/p1s2_detections.jpg" width="1280" height="720" alt="Same hero frame with 258 green car boxes from the custom model."></a>
+      <p class="caption">Same moment as Step 1. Detection jumps from 1 default boxes to <b>258</b> cars at <code>conf=0.25</code>, <code>imgsz=1280</code>.</p>
+      <div class="tiles">
+        <div class="box tile hot"><b>1 → 258</b><span>boxes on the same frame</span></div>
+        <div class="box tile"><b>96</b><span>training images</span></div>
+        <div class="box tile"><b>11,102</b><span>labeled car boxes</span></div>
+        <div class="box tile"><b>5.5 min</b><span>training time on Colab T4</span></div>
+      </div>
+
+      <h2 class="section">What dataset was used</h2>
+      <p class="hint">We did not download a public parking dataset. We built one from this project’s own overhead videos.</p>
+      <div class="cards2">
+        <div class="box switch"><div class="code-big">Source videos</div>
+          <p class="what">SampleVid1.mp4, TrainingVid1.mp4, TrainingVid2.mp4, TrainingVid3.mp4</p>
+          <p class="why"><code>tools/build_car_dataset.py</code> samples frames; <code>tools/review_car_labels.py</code> lets you fix boxes. Labels are YOLO format, one class.</p></div>
+        <div class="box switch"><div class="code-big">1 class</div>
+          <p class="what"><code>0: car</code></p>
+          <p class="why">The custom model only needs to recognise overhead cars. Everything else is left out of the label files on purpose.</p></div>
+      </div>
+      <div class="box table-wrap"><table>
+        <thead><tr><th>Split</th><th>Images</th><th>Labeled car boxes</th><th>Share</th></tr></thead>
+        <tbody>
+          <tr><td>Train</td><td><b>77</b></td><td>9,160</td><td>80%</td></tr>
+          <tr><td>Validation</td><td><b>19</b></td><td>1,942</td><td>20%</td></tr>
+          <tr><td><b>Total</b></td><td><b>96</b></td><td><b>11,102</b></td><td>100%</td></tr>
+        </tbody>
+      </table></div>
+
+      <h2 class="section">Sample images from the dataset</h2>
+      <p class="hint">Three real frames from <code>dataset/</code> with the ground-truth label boxes drawn in green.</p>
+      <div class="cards3">
+        <div class="box pic-card">
+          <span class="when">SampleVid1_0100_038.jpg</span>
+          <img src="images/p1s2_dataset_1.jpg" width="640" height="360" alt="Dataset sample SampleVid1_0100_038.jpg with 243 ground-truth car boxes.">
+          <div class="result"><b>243</b> labeled cars</div>
+        </div>
+        <div class="box pic-card">
+          <span class="when">TrainingVid2_0160_042.jpg</span>
+          <img src="images/p1s2_dataset_2.jpg" width="640" height="360" alt="Dataset sample TrainingVid2_0160_042.jpg with 48 ground-truth car boxes.">
+          <div class="result"><b>48</b> labeled cars</div>
+        </div>
+        <div class="box pic-card">
+          <span class="when">SampleVid1_0300_008.jpg</span>
+          <img src="images/p1s2_dataset_3.jpg" width="640" height="360" alt="Dataset sample SampleVid1_0300_008.jpg with 247 ground-truth car boxes.">
+          <div class="result"><b>247</b> labeled cars</div>
+        </div></div>
+
+      <h2 class="section">Training parameters</h2>
+      <p class="hint">Taken straight from the saved <code>overhead_car_yolo11n.pt</code> checkpoint (<code>train_args</code> / <code>train_results</code>).</p>
+      <div class="box table-wrap"><table>
+        <thead><tr><th>Parameter</th><th>Value</th><th>Why</th></tr></thead>
+        <tbody>
+          <tr><td>Base model</td><td class="mono">yolo11n.pt</td><td>Smallest YOLO11, fine for a one-class head</td></tr>
+          <tr><td>Image size</td><td class="mono">imgsz=1280</td><td>Overhead cars are small on screen</td></tr>
+          <tr><td>Batch size</td><td class="mono">batch=8</td><td>Fits a free Colab T4 at 1280</td></tr>
+          <tr><td>Optimizer</td><td class="mono">AdamW</td><td>Ultralytics fine-tune default</td></tr>
+          <tr><td>Learning rate</td><td class="mono">lr0=0.002</td><td>From the checkpoint</td></tr>
+          <tr><td>Patience</td><td class="mono">20</td><td>Early stop if validation stalls</td></tr>
+          <tr><td>Hardware</td><td>Google Colab <b>T4 GPU</b></td><td>Free GPU runtime</td></tr>
+        </tbody>
+      </table></div>
+      <div class="cards3">
+        <div class="box switch"><div class="code-big">60 epochs</div>
+          <p class="what">Full training run</p>
+          <p class="why">With 77 train images and batch 8: <b>10 iterations/epoch</b>, <b>600 total iterations</b>.</p></div>
+        <div class="box switch"><div class="code-big">329.5 s</div>
+          <p class="what">5.5 minutes wall-clock</p>
+          <p class="why">Last value in the checkpoint’s <code>train_results.time</code> on the Colab T4.</p></div>
+        <div class="box switch"><div class="code-big">mAP50 0.967</div>
+          <p class="what">P 0.935 · R 0.967</p>
+          <p class="why">Final validation also reports <code>mAP50-95=0.818</code>.</p></div>
+      </div>
+
+      <h2 class="section">Same frame: default YOLO vs custom model</h2>
+      <p class="hint">Identical frame 300 of SampleVid1.</p>
+      <div class="cards2">
+        <div class="box pic-card"><span class="when">Default yolo11n.pt</span>
+          <img src="images/p1s2_compare_default.jpg" width="640" height="360" alt="Default YOLO on the hero frame.">
+          <div class="result"><b>1</b> box(es)</div><span class="verdict off">Fails Gate A</span></div>
+        <div class="box pic-card"><span class="when">Custom overhead_car_yolo11n.pt</span>
+          <img src="images/p1s2_compare_custom.jpg" width="640" height="360" alt="Custom model on the hero frame.">
+          <div class="result"><b>258</b> cars</div><span class="verdict ok">Used from here on</span></div>
+      </div>
+      <a href="images/p1s2_compare_side.jpg"><img class="shot" src="images/p1s2_compare_side.jpg" width="1280" height="360" alt="Side-by-side default vs custom."></a>
+      <p class="caption">Side by side. Same lighting, same cars — only the weights changed.</p>
+
+      <h2 class="section">What the confidence setting does</h2>
+      <div class="cards3">
+        <div class="box pic-card"><span class="big">0.10</span><img src="images/p1s2_conf_10.jpg" width="640" height="360" alt=""><div class="result"><b>259</b> boxes</div></div>
+        <div class="box pic-card"><span class="big">0.25</span><img src="images/p1s2_conf_25.jpg" width="640" height="360" alt=""><div class="result"><b>258</b> boxes</div><span class="verdict ok">Used in scripts</span></div>
+        <div class="box pic-card"><span class="big">0.50</span><img src="images/p1s2_conf_50.jpg" width="640" height="360" alt=""><div class="result"><b>252</b> boxes</div></div>
+      </div>
+
+      <h2 class="section">Inside utils/cars.py</h2>
+      <div class="cards2">
+        <div class="box switch"><div class="code-big">detect_cars()</div><p class="what">Returns car boxes for one frame</p><p class="why">Custom one-class models keep every box. COCO fallback keeps car-sized overhead proxies.</p></div>
+        <div class="box switch"><div class="code-big">prefer_model_path()</div><p class="what">Pick the first .pt that exists</p><p class="why">Scripts prefer <code>overhead_car_yolo11n.pt</code>, then fall back to COCO.</p></div>
+      </div>
+
+      <h2 class="section">The code in two pieces</h2>
+      <div class="walk">
+        <pre><code>MODEL_PATH = prefer_model_path(
+    <span class="s">"models/overhead_car_yolo11n.pt"</span>,
+    <span class="s">"models/yolo11n.pt"</span>,
+)
+cars = detect_cars(model, frame, conf=0.25, imgsz=1280)</code></pre>
+        <div class="note"><b>1. Prefer the custom weights</b>Then ask <code>detect_cars</code> for boxes only.</div>
+        <pre><code>    <span class="k">for</span> box <span class="k">in</span> cars:
+        x1, y1, x2, y2 = map(int, box.xyxy[0])
+        cv2.rectangle(frame, (x1, y1), (x2, y2), (0, 255, 0), 2)</code></pre>
+        <div class="note"><b>2. Draw our own boxes</b>No COCO class names on screen.</div>
+      </div>
+      <h2 class="section">Run it</h2>
+      <pre><code>venv\Scripts\python phase_1\02_car_detection.py</code></pre>
+      <h2 class="section">What to notice</h2>
+      <div class="notice">
+        <div class="box good"><b class="big">258</b><div class="title">Cars found</div><span>Same frame where default YOLO gave 1.</span></div>
+        <div class="box warn"><b class="big">No count</b><div class="title">Still just boxes</div><span>We can see the cars, but the script does not say how many.</span></div>
+      </div>
+      <div class="problem"><div><span class="kicker">Next problem</span>
+        <p class="headline">We can see the cars, but we have no number.</p>
+        <p class="fix">Step 3 writes a live <code>Cars: N</code> on a dark panel.</p></div>
+        <figure><img src="images/p1s2_problem.jpg" width="800" height="500" alt="Boxes without a count."><figcaption>Boxes alone are not a readout.</figcaption></figure>
+      </div>
+      <a class="box next" href="p1-3-car-counting.html"><div><small>Next step</small><b>Car counting</b></div><span class="go" aria-hidden="true">→</span></a>
+    </article>
+
+  </main>
+</div>
+
+<dialog class="zoom" id="zoom" aria-label="Picture, enlarged">
+  <button type="button" class="zoom-close" id="zoom-close" aria-label="Close">×</button>
+  <img id="zoom-image" src="" alt="">
+  <p id="zoom-caption"></p>
+</dialog>
+<script src="guide.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Capacity readout – Car Parking Analysis with YOLO</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-page="p1-4-capacity-readout.html">
+
+<div class="layout">
+  <nav class="contents" id="contents" aria-label="Contents"></nav>
+  <main class="guide">
+    <button type="button" class="menu-button" id="show-menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      Menu
+    </button>
+
+    <article>
+      <p class="crumbs"><a href="index.html">Course map</a><span class="sep">›</span><a href="phase-1.html">Phase 1</a><span class="sep">›</span>Step 4</p>
+      <p class="eyebrow">Phase 1 · Step 4 of 4</p>
+      <h1>Capacity readout</h1>
+      <p class="lead">Compare the live car count to the number of parking slots and draw a fill bar. The slot count comes from a map you build once for this fixed camera.</p>
+      <ul class="chips">
+        <li><b>Script</b> phase_1/04_capacity_readout.py</li>
+        <li><b>Slot grid</b> tools/build_slot_grid.py</li>
+        <li><b>Editor</b> tools/review_slots.py</li>
+        <li><b>Files</b> slots.json · slot_tops.json (269 stalls)</li>
+      </ul>
+      <a href="images/p1s4_capacity.jpg"><img class="shot" src="images/p1s4_capacity.jpg" width="1280" height="720" alt="Capacity panel: 258 cars / 269 slots, 96%."></a>
+      <p class="caption">258 cars against 269 stalls → 96% on this frame.</p>
+      <div class="tiles">
+        <div class="box tile"><b>258</b><span>cars detected</span></div>
+        <div class="box tile hot"><b>269</b><span>mapped parking slots</span></div>
+        <div class="box tile"><b>96%</b><span>rough fullness</span></div>
+        <div class="box tile"><b>7 + 1</b><span>grid rows + left column</span></div>
+      </div>
+
+      <h2 class="section">Why we do not detect stalls with YOLO</h2>
+      <p class="hint">The camera is fixed. The painted stalls do not move. YOLO runs every frame to find <b>cars</b>; the stall map is built once and reused.</p>
+      <div class="cards2">
+        <div class="box switch">
+          <div class="code-big">Cars → every frame</div>
+          <p class="what">YOLO + utils/cars.py</p>
+          <p class="why">Cars arrive, leave and move. Detection has to keep up with the video.</p>
+        </div>
+        <div class="box switch">
+          <div class="code-big">Slots → once</div>
+          <p class="what">slots.json · slot_tops.json</p>
+          <p class="why">Same polygons on every frame. No per-frame stall detector, no flicker from re-finding paint lines.</p>
+        </div>
+      </div>
+
+      <h2 class="section">Label once, then tune</h2>
+      <p class="hint">First put a stall on every parking space in one frame (that is the initial labelling). Then open the editor to fix what looks wrong or add stalls you missed.</p>
+      <div class="cards2">
+        <div class="box switch">
+          <div class="code-big">1. First labelling</div>
+          <p class="what">Lay out every stall on one SampleVid1 frame</p>
+          <pre><code>venv\Scripts\python tools\build_slot_grid.py</code></pre>
+          <p class="why">This is how the course map was labelled first: measured row edges and stall pitch on frame 100, then a rectangle for each space — including empty ones. Writes <code>slots.json</code> and <code>slot_tops.json</code> (269 stalls) plus a preview under <code>.inspect/</code>.</p>
+        </div>
+        <div class="box switch">
+          <div class="code-big">2. Tune in the editor</div>
+          <p class="what">Nudge, resize, split, delete or draw your own</p>
+          <pre><code>venv\Scripts\python tools\review_slots.py</code></pre>
+          <p class="why">After the first labelling, fix drift: select and nudge, Alt+drag to copy a group, <code>A</code> to draw a new stall, Enter to split one stall into N. Press <code>S</code> to save both JSON files.</p>
+        </div>
+      </div>
+      <p class="caption">Prefer clicking corners from scratch instead of the grid? <code>venv\Scripts\python utils\select_slot_points.py</code> — then still use the editor to tidy.</p>
+
+      <h2 class="section">Where the 269 slots come from</h2>
+      <p class="hint">SampleVid1 is a fixed overhead camera. We mark every stall once and save the polygons. Capacity readout only needs the count; Phase 2 uses the shapes.</p>
+      <a href="images/p1s4_slots_map.jpg"><img class="shot" src="images/p1s4_slots_map.jpg" width="1280" height="720" alt="All 269 stall polygons outlined in yellow on SampleVid1 frame 100."></a>
+      <p class="caption">Every stall outline on frame 100 after the grid + editor workflow.</p>
+
+      <h2 class="section">How the stalls are placed</h2>
+      <p class="hint">From above the lot is a near-regular grid. We measure each row once, then step along it by stall pitch.</p>
+      <div class="cards2">
+        <div class="box switch">
+          <div class="code-big">7 horizontal rows</div>
+          <p class="what">cy, x0, x1, pitch, depth</p>
+          <p class="why">Each row is one line of stalls. <code>cy</code> is the middle of the row, <code>x0…x1</code> the left and right edge, <code>pitch</code> the stall width (from car-centre spacing), <code>depth</code> the stall height — measured on SampleVid1 frame 100.</p>
+        </div>
+        <div class="box switch">
+          <div class="code-big">1 left column</div>
+          <p class="what">End-on stalls by the wall</p>
+          <p class="why">Cars parked nose-in along the left edge are wider than tall. A vertical column with its own <code>cx</code>, <code>pitch</code> and <code>width</code> covers them.</p>
+        </div>
+      </div>
+      <div class="cards3">
+        <div class="box switch"><div class="code-big">slots.json</div><p class="what">Occupancy polygons</p><p class="why">Four corners per stall. Phase 2 asks “is the car centre inside?”</p></div>
+        <div class="box switch"><div class="code-big">slot_tops.json</div><p class="what">Tint outlines</p><p class="why">Same shapes here — used to paint red/green on the video.</p></div>
+        <div class="box switch"><div class="code-big">269 stalls</div><p class="what">Shipped with the course</p><p class="why">Regenerate or nudge them any time; the capacity script just does <code>len(slots)</code>.</p></div>
+      </div>
+      <a href="images/p1s4_slots_closeup.jpg"><img class="shot" src="images/p1s4_slots_closeup.jpg" width="800" height="500" alt="Close-up of one block of stall outlines from the slot map."></a>
+      <p class="caption">Close-up of one block. Neighbouring stalls share a pitch so empty spaces still get a polygon.</p>
+
+      <h2 class="section">The scripts that build the map</h2>
+      <p class="hint">Three tools. Start with the grid; finish by hand if a row is off.</p>
+      <div class="box table-wrap"><table>
+        <thead><tr><th>Script</th><th>What it does</th><th>When to run it</th></tr></thead>
+        <tbody>
+          <tr>
+            <td class="mono">tools/build_slot_grid.py</td>
+            <td>Writes <code>slots.json</code> and <code>slot_tops.json</code> from the measured <code>ROWS</code> and <code>LEFT_COLUMN</code>. Also saves a preview under <code>.inspect/</code>.</td>
+            <td>First map for SampleVid1, or after you change pitch / row edges</td>
+          </tr>
+          <tr>
+            <td class="mono">tools/review_slots.py</td>
+            <td>Interactive editor: select, nudge, resize, rotate, split a lane into N stalls, Alt+drag to copy a group. Saves both JSON files.</td>
+            <td>When a few stalls need aligning after the grid</td>
+          </tr>
+          <tr>
+            <td class="mono">utils/select_slot_points.py</td>
+            <td>Click the 4 corners of each stall on the first frame of any video: <code>select_slot_points.py MyVideo.mp4</code>. Saves to the <code>slots</code> folder.</td>
+            <td>When you want to use a different video</td>
+          </tr>
+        </tbody>
+      </table></div>
+
+      <h2 class="section">Inside tools/build_slot_grid.py</h2>
+      <div class="walk">
+        <pre><code>ROWS = [
+    <span class="c"># (cy, x0, x1, pitch, depth)  — measured on frame 100</span>
+    (135, 640, 1020, 24.5, 56),   <span class="c"># top-right short row</span>
+    (256, 165, 1030, 24.8, 54),   <span class="c"># upper block, north-facing</span>
+    …
+]
+
+LEFT_COLUMN = {"cx": 95, "y0": 200, "y1": 680, "pitch": 28.0, "width": 70}</code></pre>
+        <div class="note"><b>1. Measure the lot once</b>Each number is in video pixels. Change a row here if that line of stalls drifts.</div>
+        <pre><code>x = x0 + pitch / 2
+<span class="k">while</span> x &lt;= x1 - pitch / 2:
+    slots[f<span class="s">"Slot {n}"</span>] = rect(x, cy, pitch * 0.92, depth * 0.92)
+    x += pitch</code></pre>
+        <div class="note"><b>2. Step across the row</b>The first centre sits half a pitch in from the left edge. Empty stalls appear automatically because we do not look for cars here — only geometry.</div>
+        <pre><code>venv\Scripts\python tools\build_slot_grid.py
+venv\Scripts\python tools\review_slots.py</code></pre>
+        <div class="note"><b>3. Build, then tidy</b>The grid writes the JSON files. The editor is for the stalls that still sit a few pixels off.</div>
+      </div>
+
+      <h2 class="section">The capacity idea</h2>
+      <div class="walk">
+        <pre><code>TOTAL_SLOTS = len(json.load(open(<span class="s">"slots.json"</span>)))
+percent_full = min(car_count / TOTAL_SLOTS, 1.0) * 100</code></pre>
+        <div class="note"><b>Denominator from the map</b>Phase 1 only needs how many stalls exist. It does not yet test which ones are occupied.</div>
+      </div>
+      <h2 class="section">Run it</h2>
+      <p class="hint">Map once (skip if <code>slots.json</code> is already good), then run the capacity script.</p>
+      <pre><code>venv\Scripts\python tools\build_slot_grid.py
+venv\Scripts\python tools\review_slots.py
+venv\Scripts\python phase_1\04_capacity_readout.py</code></pre>
+      <h2 class="section">What to notice</h2>
+      <div class="notice">
+        <div class="box good"><b class="big">Once</b><div class="title">Slots are not re-detected</div><span>Fixed camera → fixed map. YOLO only tracks cars.</span></div>
+        <div class="box good"><b class="big">269</b><div class="title">A real lot size</div><span>The fill bar finally has a denominator that matches this camera.</span></div>
+        <div class="box warn"><b class="big">Aisle cars</b><div class="title">Still in the count</div><span>Cars driving between stalls inflate “% full”. We need per-slot occupancy.</span></div>
+      </div>
+      <div class="problem"><div><span class="kicker">Next problem</span>
+        <p class="headline">It counts every car in the frame, not which slots are taken.</p>
+        <p class="fix">Phase 2 puts each car centre into a stall polygon and colours the stall.</p></div>
+        <figure><img src="images/p1s4_problem.jpg" width="800" height="500" alt="Aisle area where driving cars still count."><figcaption>Driving cars still look “parked” in the %.</figcaption></figure>
+      </div>
+      <a class="box next" href="p2-5-slot-timer.html"><div><small>Next · Phase 2</small><b>Slot timer</b></div><span class="go" aria-hidden="true">→</span></a>
+    </article>
+
+  </main>
+</div>
+
+<dialog class="zoom" id="zoom" aria-label="Picture, enlarged">
+  <button type="button" class="zoom-close" id="zoom-close" aria-label="Close">×</button>
+  <img id="zoom-image" src="" alt="">
+  <p id="zoom-caption"></p>
+</dialog>
+<script src="guide.js"></script>
+
+</body>
+</html>

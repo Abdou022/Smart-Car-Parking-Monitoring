@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Full dashboard – Car Parking Analysis with YOLO</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-page="p3-4-full-dashboard.html">
+
+<div class="layout">
+  <nav class="contents" id="contents" aria-label="Contents"></nav>
+  <main class="guide">
+    <button type="button" class="menu-button" id="show-menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      Menu
+    </button>
+
+    <article>
+      <p class="crumbs"><a href="index.html">Course map</a><span class="sep">›</span><a href="phase-3.html">Phase 3</a><span class="sep">›</span>Step 2</p>
+      <p class="eyebrow">Phase 3 · Step 2 of 2 · The final result</p>
+      <h1>Full dashboard</h1>
+      <p class="lead">Everything from the course in one app — Live Lot, Analytics, History and Settings — with visits saved in SQLite.</p>
+      <ul class="chips">
+        <li><b>Script</b> phase_3/full_dashboard.py</li>
+        <li><b>Page</b> phase_3/web/full_dashboard</li>
+        <li><b>Files</b> parking.db, settings.json</li>
+        <li><b>Port</b> 8000</li>
+      </ul>
+      <a href="images/p3s4_floor.jpg"><img class="shot" src="images/p3s4_floor.jpg" width="1280" height="720" alt="Annotated lot used by the LotPulse Live Lot page."></a>
+      <p class="caption">LotPulse serves this stream plus KPIs, a slot map, charts and history.</p>
+      <div class="tiles">
+        <div class="box tile hot"><b>4</b><span>pages in one app</span></div>
+        <div class="box tile"><b>269</b><span>slots on the map</span></div>
+        <div class="box tile"><b>1</b><span>database: parking.db</span></div>
+        <div class="box tile"><b>0</b><span>restarts to change a setting</span></div>
+      </div>
+      <h2 class="section">Four pages</h2>
+      <div class="cards2">
+        <div class="box switch"><div class="code-big">Live Lot</div><p class="what">Video + KPIs + slot map</p><p class="why">Occupied slots, cars detected, utilisation, average park time.</p></div>
+        <div class="box switch"><div class="code-big">Analytics</div><p class="what">Last 5 minutes</p><p class="why">Cars and occupied-slot charts plus the activity log.</p></div>
+        <div class="box switch"><div class="code-big">History</div><p class="what">SQLite visits</p><p class="why">Survives a restart. Per-slot averages and recent visits.</p></div>
+        <div class="box switch"><div class="code-big">Settings</div><p class="what">Live controls</p><p class="why">Video, JPEG quality, occupy/free seconds, confidence, imgsz.</p></div>
+      </div>
+      <h2 class="section">Run it</h2>
+      <pre><code>venv\Scripts\python phase_3\full_dashboard.py</code></pre>
+      <p class="caption">Open <code>http://localhost:8000</code>. On the same Wi-Fi, use the address printed in the terminal.</p>
+      <h2 class="section">What to notice</h2>
+      <div class="notice">
+        <div class="box good"><b class="big">Done</b><div class="title">Course complete</div><span>From a raw overhead clip to a shareable live lot dashboard.</span></div>
+        <div class="box good"><b class="big">parking.db</b><div class="title">Visits stick around</div><span>A finished park visit is written when a stall goes free.</span></div>
+      </div>
+      <a class="box next" href="index.html"><div><small>Back to the map</small><b>Course map</b></div><span class="go" aria-hidden="true">→</span></a>
+    </article>
+
+  </main>
+</div>
+
+<dialog class="zoom" id="zoom" aria-label="Picture, enlarged">
+  <button type="button" class="zoom-close" id="zoom-close" aria-label="Close">×</button>
+  <img id="zoom-image" src="" alt="">
+  <p id="zoom-caption"></p>
+</dialog>
+<script src="guide.js"></script>
+
+</body>
+</html>

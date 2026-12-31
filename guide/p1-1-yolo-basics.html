@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>YOLO basics – Car Parking Analysis with YOLO</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-page="p1-1-yolo-basics.html">
+
+<div class="layout">
+  <nav class="contents" id="contents" aria-label="Contents"></nav>
+  <main class="guide">
+    <button type="button" class="menu-button" id="show-menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      Menu
+    </button>
+
+    <article>
+      <p class="crumbs"><a href="index.html">Course map</a><span class="sep">›</span><a href="phase-1.html">Phase 1</a><span class="sep">›</span>Step 1</p>
+      <p class="eyebrow">Phase 1 · Step 1 of 4</p>
+      <h1>YOLO basics</h1>
+      <p class="lead">Point a ready-made detector at the overhead parking video and see everything it recognises.</p>
+      <ul class="chips">
+        <li><b>Script</b> phase_1/01_yolo_basics.py</li>
+        <li><b>Video</b> SampleVid1.mp4</li>
+        <li><b>Model</b> yolo11n.pt</li>
+        <li><b>Training needed</b> none</li>
+      </ul>
+      <a href="images/p1s1_detections.jpg"><img class="shot" src="images/p1s1_detections.jpg" width="1280" height="720" alt="Frame 300 of SampleVid1 with default YOLO boxes. Classes found: keyboard."></a>
+      <p class="caption">Frame 300 (10.0s in). Default COCO YOLO on a true bird’s-eye lot.</p>
+      <div class="tiles">
+        <div class="box tile"><b>1</b><span>objects in this frame</span></div>
+        <div class="box tile hot"><b>0</b><span>labelled as “car”</span></div>
+        <div class="box tile"><b>30</b><span>frames every second</span></div>
+        <div class="box tile"><b>~20</b><span>lines of Python</span></div>
+      </div>
+      <h2 class="section">How it works</h2>
+      <p class="hint">A video is a stack of pictures. YOLO looks at each one once and says what is in it.</p>
+      <div class="flow">
+        <div class="step"><img src="images/p1s1_frame.jpg" width="1280" height="720" alt="Plain frame."><span class="label">1. Take a frame</span></div>
+        <div class="arrow" aria-hidden="true">→</div>
+        <div class="step engine"><b>YOLO</b><span class="label">2. Detect</span></div>
+        <div class="arrow" aria-hidden="true">→</div>
+        <div class="step"><img src="images/p1s1_detections.jpg" width="1280" height="720" alt="Boxes drawn."><span class="label">3. Draw the boxes</span></div>
+      </div>
+      <h2 class="section">Gate A: overhead cars confuse COCO</h2>
+      <p class="hint">SampleVid1 is straight down. Everyday COCO classes were trained on cars from the street, not the sky.</p>
+      <div class="cards2">
+        <div class="box switch"><div class="code-big">1 boxes</div><p class="what">Classes seen: keyboard</p><p class="why">On this frame the default model does not give you a usable car map. Earlier Gate A samples on the same clip often labelled the few hits as <code>keyboard</code>.</p></div>
+        <div class="box switch"><div class="code-big">0 useful cars</div><p class="what">We need a different model</p><p class="why">Step 2 trains a one-class overhead car detector on frames from this lot.</p></div>
+      </div>
+      <h2 class="section">The code in three pieces</h2>
+      <div class="walk">
+        <pre><code><span class="k">import</span> cv2
+<span class="k">from</span> ultralytics <span class="k">import</span> YOLO
+VIDEO_PATH = <span class="s">"videos/SampleVid1.mp4"</span>
+model = YOLO(<span class="s">"models/yolo11n.pt"</span>)</code></pre>
+        <div class="note"><b>1. Set up</b>Load nano COCO weights and open the demo clip.</div>
+        <pre><code>    results = model(frame, verbose=False)
+    annotated = results[0].plot()
+    cv2.imshow(<span class="s">"…"</span>, cv2.resize(annotated, (960, 540)))</code></pre>
+        <div class="note"><b>2. Detect, draw, show</b><code>result.plot()</code> draws every class YOLO knows.</div>
+      </div>
+      <h2 class="section">Run it</h2>
+      <pre><code>venv\Scripts\python phase_1\01_yolo_basics.py</code></pre>
+      <h2 class="section">What to notice</h2>
+      <div class="notice">
+        <div class="box good"><b class="big">Works</b><div class="title">The loop is the whole course</div><span>Read frame → run model → show. Every later step keeps this shape.</span></div>
+        <div class="box warn"><b class="big">0</b><div class="title">Almost no “car” labels</div><span>From overhead, COCO guesses wrong or stays quiet.</span></div>
+      </div>
+      <div class="problem"><div><span class="kicker">Next problem</span>
+        <p class="headline">The picture is too busy — and the cars are wrong.</p>
+        <p class="fix">Next we train a custom overhead car model and draw only car boxes.</p></div>
+        <figure><img src="images/p1s1_problem.jpg" width="800" height="500" alt="Close-up of failed default detections."><figcaption>Gate A fails on bird’s-eye cars.</figcaption></figure>
+      </div>
+      <a class="box next" href="p1-2-car-detection.html"><div><small>Next step</small><b>Car detection</b></div><span class="go" aria-hidden="true">→</span></a>
+    </article>
+
+  </main>
+</div>
+
+<dialog class="zoom" id="zoom" aria-label="Picture, enlarged">
+  <button type="button" class="zoom-close" id="zoom-close" aria-label="Close">×</button>
+  <img id="zoom-image" src="" alt="">
+  <p id="zoom-caption"></p>
+</dialog>
+<script src="guide.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,137 @@
+{
+  "video": "videos/SampleVid1.mp4",
+  "hero_frame": 300,
+  "dataset": {
+    "train_images": 77,
+    "val_images": 19,
+    "total_images": 96,
+    "train_boxes": 9160,
+    "val_boxes": 1942,
+    "total_boxes": 11102,
+    "class_names": [
+      "car"
+    ],
+    "nc": 1,
+    "source_videos": [
+      "SampleVid1.mp4",
+      "TrainingVid1.mp4",
+      "TrainingVid2.mp4",
+      "TrainingVid3.mp4"
+    ]
+  },
+  "training": {
+    "base_model": "yolo11n.pt",
+    "imgsz": 1280,
+    "batch": 8,
+    "epochs": 60,
+    "optimizer": "AdamW",
+    "lr0": 0.002,
+    "patience": 20,
+    "device": "Colab GPU (T4)",
+    "train_seconds": 329.5,
+    "train_minutes": 5.5,
+    "iterations_per_epoch": 10,
+    "total_iterations": 600,
+    "precision": 0.935,
+    "recall": 0.967,
+    "map50": 0.967,
+    "map50_95": 0.818
+  },
+  "dataset_samples": [
+    {
+      "file": "SampleVid1_0100_038.jpg",
+      "boxes": 243
+    },
+    {
+      "file": "TrainingVid2_0160_042.jpg",
+      "boxes": 48
+    },
+    {
+      "file": "SampleVid1_0300_008.jpg",
+      "boxes": 247
+    }
+  ],
+  "total_slots": 269,
+  "fps": 30.0,
+  "total_frames": 645,
+  "video_seconds": 21.5,
+  "s1": {
+    "objects": 1,
+    "classes": [
+      "keyboard"
+    ],
+    "unique_classes": [
+      "keyboard"
+    ],
+    "cars_labeled": 0
+  },
+  "s2": {
+    "custom_cars": 258,
+    "default_objects": 1,
+    "default_proxy_cars": 0,
+    "model_path": "models/overhead_car_yolo11n.pt",
+    "confidence": 0.25,
+    "imgsz": 1280,
+    "conf_table": {
+      "10": 259,
+      "25": 258,
+      "50": 252
+    }
+  },
+  "s3": {
+    "cars": 258
+  },
+  "s4": {
+    "cars": 258,
+    "slots": 269,
+    "percent_full": 95.9
+  },
+  "p2_duplicates": {
+    "raw": 258,
+    "clean": 257,
+    "removed": 1
+  },
+  "p2_hero": {
+    "occupied": 246,
+    "free": 23,
+    "cars": 257,
+    "percent": 91,
+    "instant_occupied": 244
+  },
+  "p2_video": {
+    "frames_processed": 301,
+    "raw_detections_sum": 75866,
+    "clean_detections_sum": 75844,
+    "duplicates_removed_sum": 22,
+    "max_occupied": 248,
+    "min_occupied": 0,
+    "max_cars": 259,
+    "output_video": "videos/car_parking_output.mp4",
+    "rewrote_video": false
+  },
+  "accuracy": {
+    "label_file": "dataset/labels/val/SampleVid1_0300_008.txt",
+    "gt_cars": 247,
+    "system_cars": 257,
+    "cars_missed": 0,
+    "cars_extra": 10,
+    "cars_accuracy_pct": 96.0,
+    "gt_occupied_slots": 225,
+    "system_occupied_slots": 244,
+    "slots_missed": 0,
+    "slots_extra": 19,
+    "slots_accuracy_pct": 91.6,
+    "total_slots": 269
+  },
+  "p3": {
+    "port_step1": 8020,
+    "port_dashboard": 8000,
+    "pages": [
+      "Live Lot",
+      "Analytics",
+      "History",
+      "Settings"
+    ],
+    "db_file": "parking.db"
+  }
+}

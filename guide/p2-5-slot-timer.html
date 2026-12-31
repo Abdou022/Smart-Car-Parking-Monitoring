@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Slot timer – Car Parking Analysis with YOLO</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-page="p2-5-slot-timer.html">
+
+<div class="layout">
+  <nav class="contents" id="contents" aria-label="Contents"></nav>
+  <main class="guide">
+    <button type="button" class="menu-button" id="show-menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      Menu
+    </button>
+
+    <article>
+      <p class="crumbs"><a href="index.html">Course map</a><span class="sep">›</span><a href="phase-2.html">Phase 2</a><span class="sep">›</span>Step 1</p>
+      <p class="eyebrow">Phase 2 · Step 1 of 1 · The finished Python app</p>
+      <h1>Slot timer</h1>
+      <p class="lead">Remove duplicate boxes, map every stall, colour occupied/free with a short wait, and show how long each occupied stall has been taken — then export the result video.</p>
+      <ul class="chips">
+        <li><b>Script</b> phase_2/05_slot_timer.py</li>
+        <li><b>Helpers</b> utils/cars.py, duplicates.py, slots.py</li>
+        <li><b>Files</b> slots.json, slot_tops.json</li>
+        <li><b>Output</b> videos/car_parking_output.mp4</li>
+      </ul>
+      <a href="images/p2s5_timers.jpg"><img class="shot" src="images/p2s5_timers.jpg" width="1280" height="720" alt="Hero frame with 246 red occupied stalls and timers."></a>
+      <p class="caption">Frame 300: <b>246 / 269</b> occupied (91%), 257 cars seen.</p>
+      <div class="tiles">
+        <div class="box tile hot"><b>246</b><span>occupied stalls</span></div>
+        <div class="box tile"><b>23</b><span>free stalls</span></div>
+        <div class="box tile"><b>1</b><span>duplicate boxes removed</span></div>
+        <div class="box tile"><b>0.7 / 1.0 s</b><span>occupy / free wait</span></div>
+      </div>
+
+      <h2 class="section">Four ideas in one script</h2>
+      <div class="cards2">
+        <div class="box pic-card"><span class="when">Duplicates</span>
+          <img src="images/p2s1_duplicates.jpg" width="1280" height="720" alt="Raw red boxes vs kept green boxes.">
+          <div class="result">258 raw → 257 clean</div></div>
+        <div class="box pic-card"><span class="when">Occupancy + timers</span>
+          <img src="images/p2s2_occupancy.jpg" width="1280" height="720" alt="Red and green slot tints.">
+          <div class="result">Centre inside polygon → red</div></div>
+      </div>
+      <div class="cards3">
+        <div class="box switch"><div class="code-big">remove_duplicates</div><p class="what">utils/duplicates.py</p><p class="why">Keep the higher-confidence box when two overlap more than 0.7.</p></div>
+        <div class="box switch"><div class="code-big">cars_in_slot</div><p class="what">utils/slots.py</p><p class="why">A car is in a stall when its box centre is inside the polygon. Aisle cars never flip a stall.</p></div>
+        <div class="box switch"><div class="code-big">0.7 s / 1.0 s</div><p class="what">Occupy / free wait</p><p class="why">Brief passers and one-frame misses no longer flicker the colour.</p></div>
+      </div>
+
+      <h2 class="section">System accuracy (ground truth vs system)</h2>
+      <p class="hint">On labeled frame <code>dataset/labels/val/SampleVid1_0300_008.txt</code> we compare hand labels to the system.</p>
+      <div class="tiles">
+        <div class="box tile"><b>247</b><span>labeled cars (GT)</span></div>
+        <div class="box tile"><b>257</b><span>system cars</span></div>
+        <div class="box tile hot"><b>96.0%</b><span>car-count agreement</span></div>
+        <div class="box tile"><b>91.6%</b><span>occupied-slot agreement</span></div>
+      </div>
+      <div class="box table-wrap"><table>
+        <thead><tr><th></th><th>Ground truth</th><th>System</th><th>Missed</th><th>Extra</th></tr></thead>
+        <tbody>
+          <tr><td>Cars</td><td>247</td><td>257</td><td>0</td><td>10</td></tr>
+          <tr><td>Occupied slots</td><td>225</td><td>244</td><td>0</td><td>19</td></tr>
+        </tbody>
+      </table></div>
+      <a href="images/p2s5_accuracy.jpg"><img class="shot" src="images/p2s5_accuracy.jpg" width="1280" height="360" alt="Ground-truth centres vs system boxes on the labeled frame."></a>
+      <p class="caption">Left: ground-truth centres. Right: system boxes on the same labeled image.</p>
+
+      <h2 class="section">Exported final result video</h2>
+      <p class="hint">The script always writes <code>videos/car_parking_output.mp4</code> while it plays. <code>tools/capture_guide.py</code> regenerates or reuses it and copies it into <code>guide/images/</code>.</p>
+      <div class="walk">
+        <pre><code>OUTPUT_PATH = <span class="s">"videos/car_parking_output.mp4"</span>
+writer = cv2.VideoWriter(OUTPUT_PATH, cv2.VideoWriter_fourcc(*<span class="s">"mp4v"</span>), fps, (width, height))
+…
+writer.write(frame)</code></pre>
+        <div class="note"><b>Save every annotated frame</b>So you can share the result without re-running YOLO.</div>
+      </div>
+
+      <h2 class="section">Run it</h2>
+      <pre><code>venv\Scripts\python phase_2\05_slot_timer.py</code></pre>
+      <h2 class="section">What to notice</h2>
+      <div class="notice">
+        <div class="box good"><b class="big">246 / 269</b><div class="title">Per-stall occupancy</div><span>Aisle cars no longer inflate every stall.</span></div>
+        <div class="box warn"><b class="big">One window</b><div class="title">Nothing is remembered</div><span>Close OpenCV and the visit history is gone. Phase 3 fixes that.</span></div>
+      </div>
+      <div class="problem"><div><span class="kicker">Next problem</span>
+        <p class="headline">It lives in one OpenCV window on one computer.</p>
+        <p class="fix">Phase 3 streams the same pipeline into a browser.</p></div>
+        <figure><img src="images/p2s5_problem.jpg" width="800" height="500" alt="Desktop-only OpenCV result."><figcaption>Fine for building. Not fine for sharing.</figcaption></figure>
+      </div>
+      <a class="box next" href="p3-1-video-in-browser.html"><div><small>Next · Phase 3</small><b>Video in browser</b></div><span class="go" aria-hidden="true">→</span></a>
+    </article>
+
+  </main>
+</div>
+
+<dialog class="zoom" id="zoom" aria-label="Picture, enlarged">
+  <button type="button" class="zoom-close" id="zoom-close" aria-label="Close">×</button>
+  <img id="zoom-image" src="" alt="">
+  <p id="zoom-caption"></p>
+</dialog>
+<script src="guide.js"></script>
+
+</body>
+</html>

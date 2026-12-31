@@ -1,0 +1,10 @@
+venv/
+__pycache__/
+.setup-tmp/
+.inspect/
+# Created by the dashboard while it runs
+parking.db
+settings.json
+
+rapport/
+PLAN.md

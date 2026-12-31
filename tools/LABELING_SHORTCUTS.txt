@@ -1,0 +1,35 @@
+LABELING CHEATSHEET  (tools/review_car_labels.py)
+================================================
+
+Run:
+  venv\Scripts\python tools\review_car_labels.py
+
+COLORS
+  Cyan   = DRAWN (you drew them, or marked with M / G) — these are what P copies
+  Green  = other labels already on the frame
+
+FAST WORKFLOW
+  1. Filter 1/2/3/4 for a video
+  2. Label missing cars by drawing (cyan)  OR  press M to mark all as drawn
+  3. N to next frame, press P → adds only previous DRAWN boxes
+  4. RMB on a bad pasted box → restore pre-paste; MMB → delete
+  5. Or G once to push all boxes to every frame in the filter
+
+MOUSE
+  Drag LMB            Add DRAWN box
+  Middle-click        DELETE box
+  Right-click         RESET to pre-paste (after P/R)
+  D + 4 clicks        Diagonal DRAWN box
+
+KEYS
+  P                   Add previous frame's DRAWN boxes only (not all)
+  M                   Mark all boxes on this frame as drawn
+  G                   Copy all boxes to every frame in filter
+  V / R               Clipboard copy / paste
+  U / C               Undo / clear frame
+  N / B               Next / back
+  S / Q               Save / quit
+  0-4                 Filters ALL / Sample / TVid1 / TVid2 / TVid3
+  H                   Help overlay
+
+Removed: Y and L (use P with drawn tracking instead)

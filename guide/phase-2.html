@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Phase 2 – Car Parking Analysis with YOLO</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-page="phase-2.html">
+
+<div class="layout">
+  <nav class="contents" id="contents" aria-label="Contents"></nav>
+  <main class="guide">
+    <button type="button" class="menu-button" id="show-menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      Menu
+    </button>
+
+    <article>
+      <p class="crumbs"><a href="index.html">Course map</a><span class="sep">›</span>Phase 2</p>
+      <p class="eyebrow">Phase 2 of 3</p>
+      <h1>Slot logic in Python</h1>
+      <p class="lead">Mark every stall once. Colour it red or green from car centres. Wait out flicker. Show how long each occupied stall has been taken.</p>
+      <div class="tiles">
+        <div class="box tile"><b>1</b><span>step (the finished Phase 2 script)</span></div>
+        <div class="box tile hot"><b>246</b><span>occupied on the hero frame</span></div>
+        <div class="box tile"><b>269</b><span>stalls in slots.json</span></div>
+        <div class="box tile"><b>0.7 s</b><span>occupy wait</span></div>
+      </div>
+      <a class="box step-card" href="p2-5-slot-timer.html"><img src="images/p2s5_timers.jpg" width="1280" height="720" alt=""><div><b>Slot timer</b><span>You add: duplicates filter, slot polygons, hysteresis, visit timers, MP4 export.</span><span>You get: a live red/green lot with timers.</span></div></a>
+      <div class="problem"><div><span class="kicker">Where Phase 2 ends</span>
+        <p class="headline">It only lives in one OpenCV window on one computer.</p>
+        <p class="fix">Phase 3 puts the same pipeline in a browser and remembers visits in SQLite.</p></div>
+        <figure><img src="images/p2s5_problem.jpg" width="800" height="500" alt="OpenCV window only."><figcaption>Close the window and the history is gone.</figcaption></figure>
+      </div>
+      <a class="box next" href="p2-5-slot-timer.html"><div><small>Start Phase 2</small><b>Slot timer</b></div><span class="go" aria-hidden="true">→</span></a>
+    </article>
+
+  </main>
+</div>
+
+<dialog class="zoom" id="zoom" aria-label="Picture, enlarged">
+  <button type="button" class="zoom-close" id="zoom-close" aria-label="Close">×</button>
+  <img id="zoom-image" src="" alt="">
+  <p id="zoom-caption"></p>
+</dialog>
+<script src="guide.js"></script>
+
+</body>
+</html>
